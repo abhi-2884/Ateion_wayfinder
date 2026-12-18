@@ -1,0 +1,217 @@
+/* Outer forest-green backdrop framing the rounded parchment page */
+.page-backdrop {
+  min-height: 100svh;
+  background-color: var(--color-forest);
+  padding: clamp(1.2rem, 3.2vw, 2.7rem) clamp(0.8rem, 3.4vw, 3.4rem) 0;
+  display: flex;
+  justify-content: center;
+}
+
+.page-shell {
+  width: 100%;
+  max-width: var(--shell-max-width);
+  background-color: var(--color-parchment);
+  border-radius: var(--radius-shell) var(--radius-shell) 0 0;
+  box-shadow: var(--shadow-shell);
+  overflow: clip;
+  display: flex;
+  flex-direction: column;
+}
+
+.container-inner {
+  width: 100%;
+  padding-inline: var(--shell-pad-inline);
+}
+
+/* Reusable eyebrow label */
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+/* Reusable button styles */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1;
+  padding: 0.9rem 1.45rem;
+  border-radius: var(--radius-btn);
+  border: 1px solid transparent;
+  white-space: nowrap;
+  transition:
+    background-color var(--duration-fast) var(--ease-editorial),
+    border-color var(--duration-fast) var(--ease-editorial),
+    color var(--duration-fast) var(--ease-editorial),
+    box-shadow var(--duration-fast) var(--ease-editorial),
+    transform var(--duration-fast) var(--ease-editorial);
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn__arrow {
+  transition: transform 220ms var(--ease-editorial);
+}
+
+.btn:hover .btn__arrow {
+  transform: translateX(3px);
+}
+
+.btn--primary {
+  background-color: var(--color-terracotta);
+  border-color: var(--color-terracotta);
+  color: var(--color-paper-white);
+}
+
+.btn--primary:hover {
+  background-color: var(--color-terracotta-hover);
+  border-color: var(--color-terracotta-hover);
+  box-shadow: 0 6px 18px rgba(173, 88, 54, 0.24);
+}
+
+.btn--secondary {
+  background-color: transparent;
+  border-color: var(--color-rule-strong);
+  color: var(--color-ink);
+}
+
+.btn--secondary:hover {
+  background-color: var(--color-parchment-alt);
+  border-color: var(--color-ink);
+}
+
+.btn--nav-cta {
+  padding: 0.72rem 1.25rem;
+  font-size: 0.86rem;
+  background-color: var(--color-terracotta-soft);
+  border-color: var(--color-terracotta-soft);
+  color: var(--color-paper-white);
+}
+
+.btn--nav-cta:hover {
+  background-color: var(--color-terracotta);
+  border-color: var(--color-terracotta);
+}
+
+/* Signature curved bookplate / notched-corner border */
+.notched-panel {
+  position: relative;
+  border: 1px solid var(--color-rule);
+  background-color: rgba(255, 253, 248, 0.3);
+}
+
+.notched-panel__inner {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  padding: clamp(1.35rem, 2.3vw, 1.9rem) clamp(1.25rem, 2.2vw, 2rem);
+}
+
+.notched-panel__corner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background-color: var(--color-parchment);
+  border: 1px solid var(--color-rule);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.notched-panel__corner--tl {
+  top: -1px;
+  left: -1px;
+  border-top-color: var(--color-parchment);
+  border-left-color: var(--color-parchment);
+  border-bottom-right-radius: 12px;
+}
+
+.notched-panel__corner--tr {
+  top: -1px;
+  right: -1px;
+  border-top-color: var(--color-parchment);
+  border-right-color: var(--color-parchment);
+  border-bottom-left-radius: 12px;
+}
+
+.notched-panel__corner--bl {
+  bottom: -1px;
+  left: -1px;
+  border-bottom-color: var(--color-parchment);
+  border-left-color: var(--color-parchment);
+  border-top-right-radius: 12px;
+}
+
+.notched-panel__corner--br {
+  bottom: -1px;
+  right: -1px;
+  border-bottom-color: var(--color-parchment);
+  border-right-color: var(--color-parchment);
+  border-top-left-radius: 12px;
+}
+
+/* Split layout holding FeatureSection (left) and CurriculumMap (right) */
+.discovery-band {
+  padding-bottom: clamp(2.8rem, 5vw, 4.2rem);
+  animation: fadeRise 720ms var(--ease-editorial) 240ms both;
+}
+
+.discovery-band__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2.65fr) minmax(275px, 1fr);
+  gap: 1.45rem;
+  align-items: stretch;
+}
+
+/* Simple status banner when a user selects a feature card */
+.selected-banner {
+  margin-top: 1.15rem;
+  padding: 0.75rem 1.05rem;
+  border-radius: var(--radius-btn);
+  border: 1px solid var(--color-rule-light);
+  background-color: var(--color-parchment-alt);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.88rem;
+  color: var(--color-ink-secondary);
+  animation: fadeRise 220ms var(--ease-editorial) both;
+}
+
+.selected-banner__clear {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-terracotta);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+@media (max-width: 1080px) {
+  .discovery-band__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .page-backdrop {
+    padding: 0.65rem 0.5rem 0;
+  }
+
+  .page-shell {
+    border-radius: 16px 16px 0 0;
+  }
+}

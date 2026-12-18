@@ -1,0 +1,197 @@
+/* =========================================================
+   1. DESIGN TOKENS (Colors, Fonts, Spacing, Radii)
+   ========================================================= */
+:root {
+  --color-forest: #28463e;
+  --color-forest-deep: #1b322b;
+
+  --color-parchment: #fbf8f0;
+  --color-parchment-alt: #f4efe3;
+  --color-paper-white: #fffdf8;
+
+  --color-rule: #cabba2;
+  --color-rule-light: #e8e0d2;
+  --color-rule-strong: #5c6661;
+
+  --color-terracotta: #ad5836;
+  --color-terracotta-hover: #96492b;
+  --color-terracotta-soft: #cc8463;
+
+  --color-sage: #6f8f7d;
+  --color-sage-dark: #506d5d;
+  --color-ochre: #d9ac66;
+
+  --color-ink: #1c2c27;
+  --color-ink-secondary: #434d49;
+  --color-ink-muted: #696e68;
+  --color-ink-inverse: #f7f3ea;
+  --color-ink-inverse-muted: #c2cec7;
+
+  --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --radius-shell: 22px;
+  --radius-media: 10px;
+  --radius-btn: 8px;
+  --radius-pill: 999px;
+
+  --shadow-shell: 0 20px 54px rgba(13, 27, 22, 0.22);
+  --shadow-card: 0 10px 26px rgba(28, 44, 39, 0.08);
+
+  --shell-max-width: 1320px;
+  --shell-pad-inline: clamp(1.25rem, 4.8vw, 4.75rem);
+
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 180ms;
+}
+
+/* =========================================================
+   2. BASE RESET
+   ========================================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.96rem;
+  line-height: 1.55;
+  color: var(--color-ink);
+  background-color: var(--color-forest);
+}
+
+h1,
+h2,
+h3,
+p,
+figure,
+ul {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-terracotta);
+  outline-offset: 2px;
+}
+
+/* =========================================================
+   3. SHARED KEYFRAME ANIMATIONS
+   ========================================================= */
+@keyframes fadeRise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes portalReveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes gentleFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes gentleFloatSlow {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(4px) rotate(2deg);
+  }
+}
+
+@keyframes starTwinkle {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes orbitPulse {
+  0%,
+  100% {
+    opacity: 0.24;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.1;
+    transform: scale(1.22);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

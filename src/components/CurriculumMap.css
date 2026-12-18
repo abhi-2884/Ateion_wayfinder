@@ -1,0 +1,90 @@
+.curriculum-map__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.curriculum-map__title {
+  font-family: var(--font-sans);
+  font-size: 1.06rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+  margin-bottom: 0.35rem;
+}
+
+.curriculum-map__canvas {
+  width: 100%;
+  max-width: 280px;
+  margin-block: 0.15rem 0.5rem;
+}
+
+.curriculum-map__svg {
+  width: 100%;
+  height: auto;
+}
+
+.curriculum-map__star {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.curriculum-map__star--1 {
+  animation: starTwinkle 4.6s ease-in-out infinite;
+}
+
+.curriculum-map__star--2 {
+  animation: starTwinkle 5.2s ease-in-out 1.4s infinite;
+}
+
+.curriculum-node {
+  cursor: pointer;
+  outline: none;
+}
+
+.curriculum-node__pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: orbitPulse 2.8s ease-in-out infinite;
+}
+
+.curriculum-map__detail {
+  margin-top: auto;
+  width: 100%;
+  padding-top: 0.72rem;
+  border-top: 1px solid var(--color-rule-light);
+  text-align: left;
+}
+
+.curriculum-map__detail-head {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.2rem;
+}
+
+.curriculum-map__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.curriculum-map__detail-title {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.curriculum-map__detail-count {
+  margin-left: auto;
+  font-size: 0.72rem;
+  color: var(--color-ink-muted);
+}
+
+.curriculum-map__detail-text {
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--color-ink-secondary);
+}
